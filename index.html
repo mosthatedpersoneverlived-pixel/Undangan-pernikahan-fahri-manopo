@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fahri & Ahcan</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Georgia, "Times New Roman", serif;
+    background:#0b0d0c;
+    color:white;
+    overflow-x:hidden;
+}
+
+
+/* =========================
+   OPENING
+========================= */
+
+.opening{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+    position:relative;
+    overflow:hidden;
+
+    background:
+        linear-gradient(
+            rgba(5,8,7,.55),
+            rgba(5,8,7,.8)
+        ),
+        radial-gradient(
+            circle at center,
+            #334d3d,
+            #0b0d0c 70%
+        );
+}
+
+
+/* Lingkaran dekorasi */
+
+.opening::before{
+    content:"";
+    position:absolute;
+
+    width:450px;
+    height:450px;
+
+    border:1px solid rgba(218,184,101,.3);
+    border-radius:50%;
+
+    animation:putar 20s linear infinite;
+}
+
+.opening::after{
+    content:"";
+    position:absolute;
+
+    width:650px;
+    height:650px;
+
+    border:1px solid rgba(218,184,101,.15);
+    border-radius:50%;
+
+    animation:putar 30s linear infinite reverse;
+}
+
+
+/* Cahaya */
+
+.cahaya{
+    position:absolute;
+
+    width:250px;
+    height:250px;
+
+    background:#d8b866;
+
+    filter:blur(110px);
+
+    opacity:.15;
+}
+
+
+/* Isi opening */
+
+.opening-content{
+    position:relative;
+    z-index:2;
+
+    padding:25px;
+
+    animation:muncul 1.5s ease;
+}
+
+.label{
+    color:#d9bb6d;
+
+    font-size:12px;
+
+    letter-spacing:5px;
+
+    text-transform:uppercase;
+}
+
+.opening h1{
+    font-size:clamp(55px,15vw,100px);
+
+    font-weight:normal;
+
+    margin:20px 0;
+}
+
+.ampersand{
+    color:#d9bb6d;
+
+    font-style:italic;
+}
+
+.subtitle{
+    color:#ddd;
+
+    font-size:16px;
+
+    letter-spacing:2px;
+}
+
+.tanggal{
+    color:#d9bb6d;
+
+    margin-top:25px;
+
+    font-size:13px;
+
+    letter-spacing:3px;
+}
+
+
+/* Tombol */
+
+.tombol{
+    display:inline-block;
+
+    margin-top:35px;
+
+    padding:14px 30px;
+
+    border:1px solid #d9bb6d;
+
+    border-radius:30px;
+
+    color:white;
+
+    text-decoration:none;
+
+    transition:.4s;
+}
+
+.tombol:hover{
+    background:#d9bb6d;
+
+    color:#111;
+
+    transform:translateY(-4px);
+}
+
+
+/* =========================
+   SECTION
+========================= */
+
+section{
+    padding:90px 25px;
+
+    text-align:center;
+
+    background:#101512;
+}
+
+.container{
+    max-width:800px;
+
+    margin:auto;
+}
+
+h2{
+    color:#d9bb6d;
+
+    font-size:38px;
+
+    font-weight:normal;
+
+    margin:20px 0;
+}
+
+.garis{
+    width:70px;
+
+    height:1px;
+
+    background:#d9bb6d;
+
+    margin:25px auto;
+}
+
+p{
+    color:#d5d5d5;
+
+    line-height:1.9;
+
+    font-size:15px;
+}
+
+
+/* =========================
+   NAMA
+========================= */
+
+.nama{
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:25px;
+
+    margin:35px 0;
+
+    font-size:34px;
+}
+
+.nama span{
+    color:#d9bb6d;
+
+    font-style:italic;
+}
+
+
+/* =========================
+   DETAIL
+========================= */
+
+.detail{
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(220px,1fr)
+        );
+
+    gap:20px;
+
+    margin-top:40px;
+}
+
+.kotak{
+    padding:30px 20px;
+
+    border:1px solid
+        rgba(217,187,109,.25);
+
+    border-radius:20px;
+
+    background:
+        rgba(255,255,255,.025);
+
+    transition:.4s;
+}
+
+.kotak:hover{
+    transform:translateY(-8px);
+
+    border-color:#d9bb6d;
+
+    box-shadow:
+        0 15px 40px
+        rgba(0,0,0,.4);
+}
+
+.kotak h3{
+    color:#d9bb6d;
+
+    font-size:14px;
+
+    letter-spacing:2px;
+
+    margin-bottom:15px;
+}
+
+
+/* =========================
+   QUOTE
+========================= */
+
+.quote{
+    background:
+        linear-gradient(
+            rgba(10,15,12,.92),
+            rgba(10,15,12,.92)
+        );
+
+    padding:100px 25px;
+}
+
+.quote-text{
+    font-size:22px;
+
+    font-style:italic;
+
+    color:#ddd;
+
+    max-width:650px;
+
+    margin:auto;
+
+    line-height:1.8;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    padding:50px 20px;
+
+    text-align:center;
+
+    background:#070908;
+
+    color:#999;
+
+    font-size:13px;
+}
+
+footer strong{
+    color:#d9bb6d;
+
+    font-size:18px;
+}
+
+
+/* =========================
+   ANIMASI
+========================= */
+
+@keyframes muncul{
+
+    from{
+        opacity:0;
+
+        transform:
+            translateY(40px);
+    }
+
+    to{
+        opacity:1;
+
+        transform:
+            translateY(0);
+    }
+
+}
+
+@keyframes putar{
+
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}
+
+
+/* =========================
+   HP
+========================= */
+
+@media(max-width:600px){
+
+    .opening::before{
+        width:330px;
+        height:330px;
+    }
+
+    .opening::after{
+        width:480px;
+        height:480px;
+    }
+
+    .nama{
+        font-size:26px;
+
+        gap:15px;
+    }
+
+    h2{
+        font-size:30px;
+    }
+
+    .quote-text{
+        font-size:18px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     HALAMAN PEMBUKA
+========================= -->
+
+<div class="opening">
+
+    <div class="cahaya"></div>
+
+    <div class="opening-content">
+
+        <div class="label">
+            The Wedding Of
+        </div>
+
+
+        <h1>
+
+            Fahri
+
+            <span class="ampersand">
+                &
+            </span>
+
+            Ahcan
+
+        </h1>
+
+
+        <div class="subtitle">
+
+            Dua hati,
+            satu perjalanan,
+            selamanya.
+
+        </div>
+
+
+        <div class="tanggal">
+
+            20 JUNI 2026
+
+        </div>
+
+
+        <a
+            href="#undangan"
+            class="tombol">
+
+            Buka Undangan
+
+        </a>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     UCAPAN
+========================= -->
+
+<section id="undangan">
+
+    <div class="container">
+
+        <div class="label">
+
+            Assalamu'alaikum
+            Warahmatullahi Wabarakatuh
+
+        </div>
+
+
+        <h2>
+
+            Dengan Memohon
+            Ridho Allah SWT
+
+        </h2>
+
+
+        <div class="garis"></div>
+
+
+        <p>
+
+            Dengan penuh rasa syukur,
+            kami bermaksud mengundang
+            Bapak/Ibu/Saudara/i untuk
+            hadir dalam acara pernikahan
+            kami.
+
+        </p>
+
+
+        <div class="nama">
+
+            <div>
+                Fahri
+            </div>
+
+            <span>
+                &
+            </span>
+
+            <div>
+                Ahcan
+            </div>
+
+        </div>
+
+
+        <p>
+
+            Merupakan suatu kehormatan
+            bagi kami apabila Anda
+            berkenan hadir dan memberikan
+            doa restu untuk perjalanan
+            hidup baru kami.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     DETAIL ACARA
+========================= -->
+
+<section>
+
+    <div class="container">
+
+        <div class="label">
+            Save The Date
+        </div>
+
+
+        <h2>
+            Detail Acara
+        </h2>
+
+
+        <div class="garis"></div>
+
+
+        <div class="detail">
+
+
+            <div class="kotak">
+
+                <h3>
+                    AKAD NIKAH
+                </h3>
+
+                <p>
+
+                    Sabtu
+
+                    <br>
+
+                    20 Juni 2026
+
+                    <br><br>
+
+                    08.00 WIB
+
+                </p>
+
+            </div>
+
+
+
+            <div class="kotak">
+
+                <h3>
+                    RESEPSI
+                </h3>
+
+                <p>
+
+                    Sabtu
+
+                    <br>
+
+                    20 Juni 2026
+
+                    <br><br>
+
+                    11.00 WIB
+                    - selesai
+
+                </p>
+
+            </div>
+
+
+
+            <div class="kotak">
+
+                <h3>
+                    TEMPAT
+                </h3>
+
+                <p>
+
+                    Gedung Pernikahan
+
+                    <br>
+
+                    Kota Bahagia
+
+                    <br><br>
+
+                    Indonesia
+
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     QUOTE
+========================= -->
+
+<section class="quote">
+
+    <div class="container">
+
+        <div class="label">
+            Our Story
+        </div>
+
+        <br>
+
+        <div class="quote-text">
+
+            "Semoga pernikahan ini menjadi
+            awal dari perjalanan panjang
+            yang dipenuhi cinta, kesetiaan,
+            kebahagiaan, dan keberkahan."
+
+        </div>
+
+        <div class="garis"></div>
+
+        <p>
+            Fahri & Ahcan
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <p>
+        Terima kasih atas doa dan
+        kehadiran Anda.
+    </p>
+
+    <br>
+
+    <strong>
+        Fahri & Ahcan
+    </strong>
+
+    <br><br>
+
+    2026
+
+</footer>
+
+
+</body>
+</html>
